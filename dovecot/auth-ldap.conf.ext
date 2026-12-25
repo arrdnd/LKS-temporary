@@ -1,0 +1,51 @@
+# Authentication for LDAP users. Included from auth.conf.
+#
+# <https://doc.dovecot.org/latest/core/config/auth/databases/ldap.html>
+
+## See <https://doc.dovecot.org/latest/core/config/dict.html#ldap>
+ 
+ldap_uris = ldap://ldap.local
+ldap_base = dc=popohdata,dc=id
+ldap_auth_dn = cn=admin,dc=popohdata,dc=id
+ldap_auth_dn_password = 1
+
+passdb ldap {
+  ldap_filter = (&(objectClass=inetOrgPerson)(uid=%{user}))
+  ldap_bind = yes
+
+#  fields {
+    # user=%{ldap:uid}
+    # password=%{ldap:userPassword}
+    # userdb_home=%{ldap:homeDirectory}
+    # userdb_uid=%{ldap:uidNumber}
+    # userdb_gid=%{ldap:gidNumber}
+  #}
+}
+
+# "prefetch" user database means that the passdb already provided the
+# needed information and there's no need to do a separate userdb lookup.
+# <https://doc.dovecot.org/latest/core/config/auth/databases/prefetch.html>
+#userdb prefetch {
+#}
+
+userdb ldap {
+  ldap_filter = (&(objectClass=inetOrgPerson)(uid=%{user}))
+
+# Default fields can be used to specify defaults that LDAP may override
+  fields {
+    home=/var/vmail/popohdata.id/%{ldap:uid}
+    uid=5000
+    gid=5000
+  }
+}
+
+# If you don't have any user-specific settings, you can avoid the userdb LDAP
+# lookup by using userdb static instead of userdb ldap, for example:
+# <https://doc.dovecot.org/latest/core/config/auth/databases/static.html>
+#userdb static {
+  #fields {
+  #  uid = vmail
+  #  gid = vmail
+  #  home = /var/vmail/%{user}
+  #}
+#}

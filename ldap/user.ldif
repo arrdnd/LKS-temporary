@@ -1,0 +1,15 @@
+dn: uid=ahmad,ou=People,dc=popohdata,dc=id
+objectClass: inetOrgPerson
+uid: ahmad
+cn: Ahmad Fauzi
+sn: Fauzi
+mail: ahmad@popohdata.id
+userPassword: {SSHA}1bw0nsEbBJ0G75ehNFPKI8QR8JwicaZL
+
+dn: uid=citra,ou=People,dc=popohdata,dc=id
+objectClass: inetOrgPerson
+uid: citra
+cn: Citra Ayu
+sn: Ayu
+mail: citra@popohdata.id
+userPassword: {SSHA}1bw0nsEbBJ0G75ehNFPKI8QR8JwicaZL

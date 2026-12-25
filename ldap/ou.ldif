@@ -1,0 +1,3 @@
+dn: ou=People,dc=popohdata,dc=id
+objectClass: organizationalUnit
+ou: People

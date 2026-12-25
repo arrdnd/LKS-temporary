@@ -1,0 +1,13 @@
+server_host = 10.1.1.20
+server_port = 389
+version = 3
+
+search_base = ou=People,dc=popohdata,dc=id
+
+bind = yes
+bind_dn = cn=admin,dc=popohdata,dc=id
+bind_pw = 1
+
+query_filter = (&(objectClass=inetOrgPerson)(mail=%s))
+result_attribute = uid
+result_format = %s
